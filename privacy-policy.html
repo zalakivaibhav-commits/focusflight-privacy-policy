@@ -629,7 +629,24 @@
           Application ID: <code>com.focusflight.app</code>
         </p>
       </section>
-    </main>
+    
+      <!-- Section 7 -->
+      <section>
+        <div class="section-title">
+          <span class="section-num">07</span>
+          Accessibility Service &amp; Focus Controls
+        </div>
+        <p>FocusFlight's optional Stealth Mode uses the Android AccessibilityService API only after you review the in-app prominent disclosure and explicitly enable the service in Android Accessibility Settings. It helps block YouTube Shorts, non-study YouTube videos, and Instagram Reels while keeping Instagram messages accessible.</p>
+        <ul>
+          <li><strong>AccessibilityService API (<code>BIND_ACCESSIBILITY_SERVICE</code>):</strong> While Stealth Mode is active, the service checks visible UI view identifiers and window states only inside YouTube and Instagram. It also reads the visible YouTube video title and channel name to classify study content. It does not inspect Android Settings or other apps, read Instagram messages, keystrokes, or passwords, or create a watch history.</li>
+          <li><strong>On-device processing:</strong> Stealth Mode checks and blocking run locally on your device. Screen and UI data are not collected, stored externally, or shared.</li>
+          <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>) and Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> These separate permissions support whole-app blocking in Airplane Mode and Fighter Jet Mode; they are not the AccessibilityService API.</li>
+          <li><strong>YouTube services:</strong> FocusFlight uses YouTube Data API v3 and the YouTube IFrame Player API for its YouTube search and playback features. Requests to YouTube/Google are subject to their privacy policy and may include the search or video request and standard network information.</li>
+        </ul>
+        <p>You can decline the disclosure and leave Stealth Mode disabled, or turn off the service at any time in Android Accessibility Settings. Other FocusFlight features remain available.</p>
+      </section>
+
+</main>
 
     <!-- Footer -->
     <footer>
