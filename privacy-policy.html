@@ -1,3 +1,4 @@
+rg -n -i "https?://|privacy|policy" privacy-policy.html PRIVACY_POLICY.md
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -443,7 +444,7 @@
         </div>
         <div class="brand-text">
           <h1>FocusFlight</h1>
-          <span>v1.0.2 • AIRLINE EDITION</span>
+          <span>v1.2.6 • AIRLINE EDITION</span>
         </div>
       </a>
       <div class="header-badge">com.focusflight.app</div>
@@ -461,8 +462,8 @@
         </p>
 
         <div class="version-meta">
-          <span><strong>Effective Date:</strong> December 9, 2026</span>
-          <span><strong>Last Updated:</strong> December 9, 2026</span>
+          <span><strong>Effective Date:</strong> November 2, 2026</span>
+          <span><strong>Last Updated:</strong> December 21, 2026</span>
           <span><strong>Application ID:</strong> com.focusflight.app</span>
         </div>
       </div>
@@ -514,8 +515,18 @@
 
         <ul>
           <li><strong>Flight Records & Statistics:</strong> Tracked focus durations, destination airports, focus tags (e.g. Deep Work, Study), and earned miles are saved locally in the device's Room database.</li>
-          <li><strong>App Preferences:</strong> Selected cabin soundscapes, volume settings, and map style selections are saved in local private <code>SharedPreferences</code>.</li>
+          <li><strong>App Preferences, Block Lists & Learning Memory:</strong> Selected cabin soundscapes, volume settings, map styles, custom app-blocking lists, user-marked study channels, and optional Stealth Learning resume checkpoints are saved strictly on-device in private <code>SharedPreferences</code>.</li>
         </ul>
+
+        <div class="callout">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F5D215"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+            Android AccessibilityService (Stealth Mode)
+          </h4>
+          <p>
+            Only after you review our in-app prominent disclosure and manually enable <strong>Focus Flight Stealth Mode</strong> in Android Accessibility settings, FocusFlight uses Android <code>AccessibilityService</code> strictly in <strong>YouTube</strong> and <strong>Instagram</strong> to display a block screen over YouTube Shorts, Instagram Reels, and non-study YouTube videos matching your profile (and to navigate back/home or close YouTube's mini-player when you tap an action on that block screen). In YouTube, it inspects visible UI view IDs, video title text, and channel labels; in Instagram, it inspects visible UI view IDs only and never reads text or messages. Only your disclosure choice, local intercept counts, and channel names you explicitly save via "Report as study channel" are stored locally on your device. No other apps are observed, watch history is not kept, keystrokes/passwords are never read, and no Accessibility screen data is transmitted or shared off your device.
+          </p>
+        </div>
       </section>
 
       <!-- Section 2 -->
@@ -536,6 +547,21 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><span class="code-tag">BIND_ACCESSIBILITY_SERVICE</span></td>
+                <td>Android AccessibilityService</td>
+                <td>Optional (Stealth Mode). Inspects YouTube view IDs/video title/channel and Instagram view IDs only on-device after explicit in-app disclosure and user setup in Accessibility settings.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">PACKAGE_USAGE_STATS</span></td>
+                <td>Usage Access</td>
+                <td>Optional (Airplane / Fighter Jet Mode). Checks locally which app is in the foreground during an active flight so blocked apps can be shielded.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">SYSTEM_ALERT_WINDOW</span></td>
+                <td>Display Over Apps</td>
+                <td>Optional (Airplane / Fighter Jet Mode). Displays the "You're in flight" cover screen over apps you chose to block during a focus flight.</td>
+              </tr>
               <tr>
                 <td><span class="code-tag">ACCESS_FINE_LOCATION</span><br><span class="code-tag">ACCESS_COARSE_LOCATION</span></td>
                 <td>Location</td>
@@ -559,7 +585,7 @@
               <tr>
                 <td><span class="code-tag">INTERNET</span></td>
                 <td>Network</td>
-                <td>Loads vector map tiles and queries real-time public airspace flight positions.</td>
+                <td>Loads vector/satellite map tiles and runs educational searches/playback in Stealth Learning.</td>
               </tr>
             </tbody>
           </table>
@@ -572,13 +598,13 @@
           <span class="section-num">03</span>
           Third-Party Services
         </div>
-        <p>When loading map visuals or displaying active air traffic, FocusFlight makes requests to reputable public and open-source data services. These requests transmit standard network metadata (such as device IP address):</p>
+        <p>When loading map visuals, resolving local location, or using Stealth Learning search/playback, FocusFlight makes requests to the following services. These requests transmit standard network metadata (such as device IP address):</p>
 
         <ul>
           <li><strong>Map Styles & Cartography:</strong> CARTO Basemaps and OpenStreetMap (<a href="https://carto.com/privacy" target="_blank" rel="noopener">CARTO Privacy</a>, <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OSM Foundation</a>).</li>
           <li><strong>Satellite Tiles:</strong> NASA EOSDIS Global Imagery Browse Services (<a href="https://www.nasa.gov/privacy/" target="_blank" rel="noopener">NASA Privacy</a>).</li>
-          <li><strong>Real-time Airspace Data:</strong> OpenSky Network API (<a href="https://opensky-network.org/" target="_blank" rel="noopener">OpenSky Network Terms</a>).</li>
           <li><strong>Location Providers:</strong> Google Play Services Location (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
+          <li><strong>Educational Video Search & Playback (Stealth Learning):</strong> YouTube Data API v3 and YouTube IFrame Player API (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>).</li>
         </ul>
       </section>
 
@@ -629,24 +655,7 @@
           Application ID: <code>com.focusflight.app</code>
         </p>
       </section>
-    
-      <!-- Section 7 -->
-      <section>
-        <div class="section-title">
-          <span class="section-num">07</span>
-          Accessibility Service &amp; Focus Controls
-        </div>
-        <p>FocusFlight's optional Stealth Mode uses the Android AccessibilityService API only after you review the in-app prominent disclosure and explicitly enable the service in Android Accessibility Settings. It helps block YouTube Shorts, non-study YouTube videos, and Instagram Reels while keeping Instagram messages accessible.</p>
-        <ul>
-          <li><strong>AccessibilityService API (<code>BIND_ACCESSIBILITY_SERVICE</code>):</strong> While Stealth Mode is active, the service checks visible UI view identifiers and window states only inside YouTube and Instagram. It also reads the visible YouTube video title and channel name to classify study content. It does not inspect Android Settings or other apps, read Instagram messages, keystrokes, or passwords, or create a watch history.</li>
-          <li><strong>On-device processing:</strong> Stealth Mode checks and blocking run locally on your device. Screen and UI data are not collected, stored externally, or shared.</li>
-          <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>) and Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> These separate permissions support whole-app blocking in Airplane Mode and Fighter Jet Mode; they are not the AccessibilityService API.</li>
-          <li><strong>YouTube services:</strong> FocusFlight uses YouTube Data API v3 and the YouTube IFrame Player API for its YouTube search and playback features. Requests to YouTube/Google are subject to their privacy policy and may include the search or video request and standard network information.</li>
-        </ul>
-        <p>You can decline the disclosure and leave Stealth Mode disabled, or turn off the service at any time in Android Accessibility Settings. Other FocusFlight features remain available.</p>
-      </section>
-
-</main>
+    </main>
 
     <!-- Footer -->
     <footer>
